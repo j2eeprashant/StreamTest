@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "recordingId": "simulation_demo",
+    "createdAt": "2025-09-07T06:40:02.058Z",
+    "teacherActions": 8,
+    "studentActions": 8
+  },
+  "recordings": {
+    "teacher": [
+      {
+        "action": "navigate",
+        "url": "https://teacher.bharatschool.io/",
+        "timestamp": 0
+      },
+      {
+        "action": "click",
+        "selector": "#login-btn",
+        "timestamp": 1000
+      },
+      {
+        "action": "type",
+        "selector": "#email",
+        "value": "teacher@bharatschool.io",
+        "timestamp": 2000
+      }
+    ],
+    "student": [
+      {
+        "action": "navigate",
+        "url": "https://student.bharatschool.io/",
+        "timestamp": 0
+      },
+      {
+        "action": "click",
+        "selector": "#login-btn",
+        "timestamp": 1000
+      },
+      {
+        "action": "type",
+        "selector": "#email",
+        "value": "student@bharatschool.io",
+        "timestamp": 2000
+      }
+    ]
+  }
+}

@@ -5,12 +5,12 @@
   "main": "index.js",
   "scripts": {
     "start": "node tests/record-replay-interface.js",
-    "record": "node tests/interactive-recorder.js",
+    "record": "node tests/interactive-recorder.js", 
     "replay": "node tests/replay-engine.js",
-    "test": "node tests/orchestrator.js --demo",
+    "simulate": "node tests/simulation-mode.js",
+    "check-setup": "node tests/setup-check.js",
     "load-test": "node tests/orchestrator.js",
-    "test-teacher": "node tests/teacher-test.js",
-    "test-students": "node tests/student-test.js"
+    "test": "node tests/simulation-mode.js"
   },
   "dependencies": {
     "playwright": "^1.40.0",

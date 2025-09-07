@@ -18,12 +18,12 @@ args = "Live Stream Automation"
 name = "Live Stream Automation"
 author = "agent"
 
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "node start-interface.js"
-
 [workflows.workflow.metadata]
 outputType = "console"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run simulate"
 
 [nix]
 channel = "stable-25_05"

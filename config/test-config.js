@@ -10,11 +10,22 @@ module.exports = {
   
   // Browser configuration
   browserConfig: {
-    headless: true, // Run headless for better compatibility in Replit
+    headless: true, // Run headless for better compatibility
     viewport: { width: 1280, height: 720 },
     timeout: 30000,
-    slowMo: 0, // No slow down for headless mode
-    args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage']
+    slowMo: 0,
+    args: [
+      '--no-sandbox',
+      '--disable-setuid-sandbox', 
+      '--disable-dev-shm-usage',
+      '--disable-extensions',
+      '--disable-gpu',
+      '--disable-background-timer-throttling',
+      '--disable-backgrounding-occluded-windows',
+      '--disable-renderer-backgrounding',
+      '--no-first-run',
+      '--disable-default-apps'
+    ]
   },
   
   // Screenshot configuration
