@@ -6,10 +6,10 @@
   "scripts": {
     "start": "node tests/record-replay-interface.js",
     "record": "node tests/interactive-recorder.js", 
-    "replay": "node tests/replay-engine.js",
+    "replay": "node tests/demo-replay.js",
+    "replay-full": "node tests/replay-engine.js",
     "simulate": "node tests/simulation-mode.js",
     "check-setup": "node tests/setup-check.js",
-    "load-test": "node tests/orchestrator.js",
     "test": "node tests/simulation-mode.js"
   },
   "dependencies": {

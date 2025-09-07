@@ -10,21 +10,16 @@ module.exports = {
   
   // Browser configuration
   browserConfig: {
-    headless: true, // Run headless for better compatibility
+    headless: false, // Show browsers so you can see what's happening
     viewport: { width: 1280, height: 720 },
     timeout: 30000,
-    slowMo: 0,
+    slowMo: 500, // Slow down so you can see actions
     args: [
       '--no-sandbox',
       '--disable-setuid-sandbox', 
       '--disable-dev-shm-usage',
       '--disable-extensions',
-      '--disable-gpu',
-      '--disable-background-timer-throttling',
-      '--disable-backgrounding-occluded-windows',
-      '--disable-renderer-backgrounding',
-      '--no-first-run',
-      '--disable-default-apps'
+      '--disable-gpu'
     ]
   },
   
