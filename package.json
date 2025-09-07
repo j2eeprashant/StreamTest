@@ -1,0 +1,32 @@
+{
+  "name": "livestream-class-automation",
+  "version": "1.0.0",
+  "description": "UI automation testing for live streaming class applications",
+  "main": "index.js",
+  "scripts": {
+    "test": "node tests/orchestrator.js",
+    "test-teacher": "node tests/teacher-test.js",
+    "test-students": "node tests/student-test.js",
+    "record": "node tests/recorder.js",
+    "start": "node tests/orchestrator.js"
+  },
+  "dependencies": {
+    "playwright": "^1.40.0",
+    "socket.io-client": "^4.7.4",
+    "axios": "^1.6.2",
+    "fs-extra": "^11.2.0",
+    "moment": "^2.29.4",
+    "chalk": "^4.1.2",
+    "progress": "^2.0.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0"
+  },
+  "keywords": [
+    "automation",
+    "testing",
+    "playwright",
+    "live-streaming",
+    "load-testing"
+  ]
+}
