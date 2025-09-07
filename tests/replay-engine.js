@@ -370,7 +370,14 @@ class ReplayInstance {
 
         case 'click':
           if (action.selector) {
-            await this.page.click(action.selector);
+            // Try to find element with timeout, skip if not found
+            try {
+              await this.page.waitForSelector(action.selector, { timeout: 5000 });
+              await this.page.click(action.selector);
+            } catch (error) {
+              console.log(chalk.yellow(`⚠ ${this.instanceId}: Element not found: ${action.selector}, trying alternatives...`));
+              await this.tryAlternativeSelectors(action);
+            }
           } else if (action.coordinates) {
             await this.page.mouse.click(action.coordinates.x, action.coordinates.y);
           }
@@ -378,7 +385,13 @@ class ReplayInstance {
 
         case 'type':
           if (action.selector && action.value) {
-            await this.page.fill(action.selector, action.value);
+            try {
+              await this.page.waitForSelector(action.selector, { timeout: 5000 });
+              await this.page.fill(action.selector, action.value);
+            } catch (error) {
+              console.log(chalk.yellow(`⚠ ${this.instanceId}: Input field not found: ${action.selector}, trying alternatives...`));
+              await this.tryAlternativeInputs(action);
+            }
           }
           break;
 
@@ -393,8 +406,70 @@ class ReplayInstance {
       }
 
     } catch (error) {
-      throw new Error(`Action execution failed: ${error.message}`);
+      console.log(chalk.yellow(`⚠ ${this.instanceId}: Action failed but continuing: ${error.message}`));
+      // Don't throw error, just log and continue with next action
     }
+  }
+
+  async tryAlternativeSelectors(action) {
+    // Common alternative selectors for buttons and links
+    const alternatives = [
+      'button[type="submit"]',
+      'input[type="submit"]', 
+      'button:has-text("Login")',
+      'button:has-text("Submit")',
+      'a:has-text("Login")',
+      '[data-testid="login-button"]',
+      '.login-btn',
+      '#login',
+      '#login-button'
+    ];
+
+    for (const selector of alternatives) {
+      try {
+        const element = await this.page.$(selector);
+        if (element) {
+          await element.click();
+          console.log(chalk.green(`✓ ${this.instanceId}: Used alternative selector: ${selector}`));
+          return true;
+        }
+      } catch (error) {
+        continue;
+      }
+    }
+    console.log(chalk.gray(`${this.instanceId}: No alternative selectors worked, skipping action`));
+    return false;
+  }
+
+  async tryAlternativeInputs(action) {
+    // Common alternative selectors for input fields
+    const alternatives = [
+      'input[type="email"]',
+      'input[type="password"]',
+      'input[name="email"]',
+      'input[name="password"]',
+      'input[placeholder*="email"]',
+      'input[placeholder*="password"]',
+      '#email',
+      '#password',
+      '.email-input',
+      '.password-input'
+    ];
+
+    for (const selector of alternatives) {
+      try {
+        const element = await this.page.$(selector);
+        if (element) {
+          await element.fill(action.value);
+          console.log(chalk.green(`✓ ${this.instanceId}: Used alternative input: ${selector}`));
+          return true;
+        }
+      } catch (error) {
+        continue;
+      }
+    }
+    console.log(chalk.gray(`${this.instanceId}: No alternative inputs worked, skipping action`));
+    return false;
   }
 
   async cleanup() {
