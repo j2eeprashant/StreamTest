@@ -12,18 +12,18 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "Automation Test Suite"
+args = "Live Stream Automation"
 
 [[workflows.workflow]]
-name = "Automation Test Suite"
+name = "Live Stream Automation"
 author = "agent"
-
-[workflows.workflow.metadata]
-outputType = "console"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "node tests/demo-orchestrator.js"
+args = "node start-interface.js"
+
+[workflows.workflow.metadata]
+outputType = "console"
 
 [nix]
 channel = "stable-25_05"
