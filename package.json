@@ -4,11 +4,13 @@
   "description": "UI automation testing for live streaming class applications",
   "main": "index.js",
   "scripts": {
-    "test": "node tests/orchestrator.js",
+    "start": "node tests/record-replay-interface.js",
+    "record": "node tests/interactive-recorder.js",
+    "replay": "node tests/replay-engine.js",
+    "test": "node tests/orchestrator.js --demo",
+    "load-test": "node tests/orchestrator.js",
     "test-teacher": "node tests/teacher-test.js",
-    "test-students": "node tests/student-test.js",
-    "record": "node tests/recorder.js",
-    "start": "node tests/orchestrator.js"
+    "test-students": "node tests/student-test.js"
   },
   "dependencies": {
     "playwright": "^1.40.0",
